@@ -16,7 +16,6 @@
 #' @keywords nonlinear unit root test
 #' @export
 #' @importFrom stats AIC BIC residuals embed lm
-#' @importFrom minpack.lm nlsLM
 #' @examples
 #'
 #'\donttest{
@@ -46,7 +45,7 @@ Harvey_Mills_2002_unit_root_first_step <- function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*(1/(1+exp(-a6*(trend-(a7*n))))),start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=1,a7=0.7),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*(1/(1+exp(-a6*(trend-(a7*n))))),start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=1,a7=0.7),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -54,7 +53,7 @@ Harvey_Mills_2002_unit_root_first_step <- function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*(1/(1+exp(-a6*(trend-(a7*n))))) + a8*trend ,start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=1,a7=0.7,a8=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*(1/(1+exp(-a6*(trend-(a7*n))))) + a8*trend ,start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=1,a7=0.7,a8=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -62,7 +61,7 @@ Harvey_Mills_2002_unit_root_first_step <- function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))) + a7*(1/(1+exp(-a8*(trend-(a9*n))))) + a10*trend*(1/(1+exp(-a8*(trend-(a9*n))))), start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=0,a7=0,a8=1,a9=0.7,a10=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))) + a7*(1/(1+exp(-a8*(trend-(a9*n))))) + a10*trend*(1/(1+exp(-a8*(trend-(a9*n))))), start=list(a1=0,a2=0,a3=1,a4=0.3,a5=0,a6=0,a7=0,a8=1,a9=0.7,a10=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }

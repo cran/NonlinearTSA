@@ -16,7 +16,6 @@
 #'
 #' @keywords nonlinear unit root test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC BIC residuals lm
 #' @examples
 #' x <- rnorm(1000)
@@ -68,7 +67,7 @@ Pascalau_2007_unit_root<-function(x,case,max_lags,lsm){
     k=i+1
     z.diff.lag = embed(z, i+1)[, 2:k]
     model<-lm(z.diff~beta_4+beta_3+beta_2+0+z.diff.lag )
-    ay<-linearHypothesis(model, c("beta_4=0","beta_3=0","beta_2=0"), test="F")
+    ay<-linear_hypothesis(model, c("beta_4=0","beta_3=0","beta_2=0"), test="F")
     if(lsm==1){a = AIC} else {a = BIC}
 
     if (a(model)<say){
@@ -88,7 +87,7 @@ Pascalau_2007_unit_root<-function(x,case,max_lags,lsm){
     k=i+1
     z.diff.lag = embed(z, i+1)[, 2:k]
     model<-lm(z.diff~beta_4+beta_3+beta_2+0+z.diff.lag)
-    ay<-linearHypothesis(model, c("beta_4=0","beta_3=0","beta_2=0"), test="F")
+    ay<-linear_hypothesis(model, c("beta_4=0","beta_3=0","beta_2=0"), test="F")
     my_list <- list("Model" = summary(model), "Selected lag"=uygun_lag, "Test statistic"=ay$F[2])
     return(my_list)
   }

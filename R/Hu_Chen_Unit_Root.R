@@ -16,7 +16,6 @@
 #' Burak Guris, R Uygulamalı Dogrusal Olmayan Zaman Serileri Analizi, DER Yayinevi, 2020.
 #' @keywords nonlinear unit root test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC BIC lm embed residuals
 #' @examples
 #'
@@ -110,11 +109,11 @@ Hu_Chen_Unit_Root<-function(x,case,lags,lsm){
   k=uygun_lag+1
   if(uygun_lag == 0){
     son <- lm(z.diff~z.lag.1+z.lag.2+z.lag.3+0)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0","z.lag.3=0"), test="Chisq")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0","z.lag.3=0"), test="Chisq")
   } else {
     z.diff.lag = embed(z, uygun_lag+1)[, 2:k]
     son <- lm(z.diff~z.lag.1+z.lag.2+z.lag.3+0+z.diff.lag)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0","z.lag.3=0"), test="Chisq")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0","z.lag.3=0"), test="Chisq")
   }
   my_list <- list("Model"= summary(son),"Selected lag"=uygun_lag, "Test Statistic"=ay$Chisq[2])
   return(my_list)

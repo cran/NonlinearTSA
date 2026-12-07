@@ -15,7 +15,6 @@
 #' Burak Guris, R Uygulamalı Dogrusal Olmayan Zaman Serileri Analizi, DER Yayinevi, 2020.
 #' @export
 #' @importFrom stats AIC BIC na.omit embed residuals lm
-#' @importFrom car linearHypothesis
 #' @examples
 #' x <- cumsum(rnorm(1000))
 #' y <- cumsum(rnorm(1000))

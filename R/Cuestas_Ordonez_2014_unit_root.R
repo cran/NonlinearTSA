@@ -14,7 +14,6 @@
 #' Burak Guris, R Uygulamalı Dogrusal Olmayan Zaman Serileri Analizi, DER Yayinevi, 2020.
 #' @export
 #' @importFrom stats AIC nls.control embed residuals lm
-#' @importFrom minpack.lm nlsLM
 #' @examples
 #'
 #' x <- rnorm(1000)
@@ -33,7 +32,7 @@ Cuestas_Ordonez_2014_unit_root<-function(x,max_lags){
   try({
     n=length(x)
     trend<-seq(0,length(x)-1,1)
-    nonlin_model=nlsLM(x ~ a1 + a2*trend + a3*(1/(1+exp(-0.5*(trend)))) + a4*trend*(1/(1+exp(-0.5*(trend)))),start=list(a1=0,a2=0,a3=0,a4=0),control = nls.control(maxiter = 500))
+    nonlin_model=nls_LM(x ~ a1 + a2*trend + a3*(1/(1+exp(-0.5*(trend)))) + a4*trend*(1/(1+exp(-0.5*(trend)))),start=list(a1=0,a2=0,a3=0,a4=0),control = nls.control(maxiter = 500))
   res<-residuals(nonlin_model)
   },silent = T)
 

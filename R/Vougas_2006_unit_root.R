@@ -15,10 +15,7 @@
 #'
 #' @keywords nonlinear unit root test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC residuals embed BIC lm nls.control
-#' @importFrom minpack.lm nlsLM
-#' @importFrom tsDyn setar
 #' @examples
 #'\donttest{
 #'set.seed(12345)
@@ -43,7 +40,7 @@ Vougas_2006_unit_root<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))),start=list(a1=0,a2=0,a3=1,a4=0.5),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))),start=list(a1=0,a2=0,a3=1,a4=0.5),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -51,7 +48,7 @@ Vougas_2006_unit_root<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend,start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend,start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -59,7 +56,7 @@ Vougas_2006_unit_root<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a5*trend + (a7 + a6*trend)*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a5=0,a6=0,a7=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a5*trend + (a7 + a6*trend)*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a5=0,a6=0,a7=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -67,7 +64,7 @@ Vougas_2006_unit_root<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a6=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a6=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -75,7 +72,7 @@ Vougas_2006_unit_root<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + (a7 + a6*trend)*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a6=0,a7=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + (a7 + a6*trend)*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a3=1,a4=0.5,a6=0,a7=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }

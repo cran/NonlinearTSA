@@ -17,7 +17,6 @@
 #'
 #' @keywords nonlinearity test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC residuals pf embed lm residuals
 #' @examples
 #'

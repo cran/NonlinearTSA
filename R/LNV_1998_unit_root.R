@@ -16,7 +16,6 @@
 #' @keywords nonlinear unit root test
 #' @export
 #' @importFrom stats AIC BIC residuals lm embed
-#' @importFrom minpack.lm nlsLM
 #' @examples
 #'\donttest{
 #'x <- rnorm(1000)
@@ -45,7 +44,7 @@ LNV_1998_unit_root_fist_step<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))),start=list(a1=0,a2=0,a3=1,a4=0.5),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))),start=list(a1=0,a2=0,a3=1,a4=0.5),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -53,7 +52,7 @@ LNV_1998_unit_root_fist_step<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend,start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend,start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }
@@ -61,7 +60,7 @@ LNV_1998_unit_root_fist_step<-function(x,model,max_lags){
     try({
       n=length(x)
       trend<-seq(0,length(x)-1,1)
-      nonlin_model=nlsLM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0,a6=0),control = nls.control(maxiter = 500))
+      nonlin_model=nls_LM(x ~ a1 + a2*(1/(1+exp(-a3*(trend-(a4*n))))) + a5*trend + a6*trend*(1/(1+exp(-a3*(trend-(a4*n))))), start=list(a1=0,a2=0,a3=1,a4=0.5,a5=0,a6=0),control = nls.control(maxiter = 500))
       res=residuals(nonlin_model)
     },silent = T)
   }

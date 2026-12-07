@@ -22,7 +22,6 @@
 #'
 #' @export
 #' @importFrom stats AIC BIC residuals embed lm
-#' @importFrom car linearHypothesis
 #' @examples
 #'
 #' x <- rnorm(1000)
@@ -100,11 +99,11 @@ Cuestas_Garratt_unit_root<-function(x,max_lags,lsm){
   k=uygun_lag+1
   if(uygun_lag == 0){
     son <- lm(z.diff~z.lag.1+z.lag.2+0)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="Chisq")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="Chisq")
   } else {
     z.diff.lag = embed(z, uygun_lag+1)[, 2:k]
     son <- lm(z.diff~z.lag.1+z.lag.2+0+z.diff.lag)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="Chisq")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="Chisq")
   }
   perc <- c("1%","5%","10%")
   val <- c(22.44,17.27,14.97)

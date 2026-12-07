@@ -18,8 +18,6 @@
 #' Burak Guris, R Uygulamalı Dogrusal Olmayan Zaman Serileri Analizi, DER Yayinevi, 2020.
 #' @export
 #' @importFrom stats AIC residuals embed
-#' @importFrom tsDyn setar
-#' @importFrom car linearHypothesis
 #' @examples
 #' x <- cumsum(rnorm(1000))
 #' y <- cumsum(rnorm(1000))
@@ -47,16 +45,16 @@ x = as.vector(x)
   say=99999999999999999999999999999
   for(i in 1:max_lags){
 
-    model = setar(gfz,m=max_lags,model="MTAR",th=0,type="ADF",common="both", include = "none")
+    model = TAR_ADF_model(gfz,m=max_lags,model="MTAR",th=0,include = "none")
     if (AIC(model)<say){
       uygun_lag=i
       say=AIC(model)
     }
-    model = setar(gfz,m=uygun_lag,model="MTAR",th=0,type="ADF",common="both", include = "none")
+    model = TAR_ADF_model(gfz,m=uygun_lag,model="MTAR",th=0,include = "none")
   }
 
-  p1 = linearHypothesis(model, c("phiL.1=0", "phiH.1=0"), test="F")
-  p2 = linearHypothesis(model, c("phiL.1=phiH.1"), test="F")
+  p1 = linear_hypothesis(model, c("phiL.1=0", "phiH.1=0"), test="F")
+  p2 = linear_hypothesis(model, c("phiL.1=phiH.1"), test="F")
   tval=p1[,"Chisq"][2]
   tval2=p2[,"Chisq"][2]
 

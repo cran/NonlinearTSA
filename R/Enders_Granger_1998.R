@@ -17,9 +17,7 @@
 #' Burak Guris, R Uygulamalı Dogrusal Olmayan Zaman Serileri Analizi, DER Yayinevi, 2020.
 #' @keywords nonlinear unit root test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC BIC
-#' @importFrom tsDyn setar
 #' @examples
 #'
 #' x <- rnorm(1000)
@@ -45,39 +43,39 @@ Enders_Granger_1998 <- function(x,case,max_lags,lsm){
   if (case==1){
       for(i in 1:max_lags){
 
-      model = setar(x,m=max_lags,model="MTAR",th=0,type="ADF",common="both", include = "none")
+      model = TAR_ADF_model(x,m=max_lags,model="MTAR",th=0,include = "none")
       if (a(model)<say){
         uygun_lag=i
         say=a(model)
       }
-      model = setar(x,m=uygun_lag,model="MTAR",th=0,type="ADF",common="both", include = "none")
+      model = TAR_ADF_model(x,m=uygun_lag,model="MTAR",th=0,include = "none")
     }
   }
   if (case==2){
     for(i in 1:max_lags){
 
-      model = setar(x,m=max_lags,model="MTAR",th=0,type="ADF",common="both", include = "const")
+      model = TAR_ADF_model(x,m=max_lags,model="MTAR",th=0,include = "const")
       if (a(model)<say){
         uygun_lag=i
         say=a(model)
       }
-      model = setar(x,m=uygun_lag,model="MTAR",th=0,type="ADF",common="both", include = "const")
+      model = TAR_ADF_model(x,m=uygun_lag,model="MTAR",th=0,include = "const")
     }
   }
   if (case==3){
     for(i in 1:max_lags){
 
-      model = setar(x,m=max_lags,model="MTAR",th=0,type="ADF",common="both", include = "both")
+      model = TAR_ADF_model(x,m=max_lags,model="MTAR",th=0,include = "both")
       if (a(model)<say){
         uygun_lag=i
         say=a(model)
       }
-      model = setar(x,m=uygun_lag,model="MTAR",th=0,type="ADF",common="both", include = "both")
+      model = TAR_ADF_model(x,m=uygun_lag,model="MTAR",th=0,include = "both")
     }
   }
 
-  p1 = linearHypothesis(model, c("phiL.1=0", "phiH.1=0"), test="F")
-  p2 = linearHypothesis(model, c("phiL.1=phiH.1"), test="F")
+  p1 = linear_hypothesis(model, c("phiL.1=0", "phiH.1=0"), test="F")
+  p2 = linear_hypothesis(model, c("phiL.1=phiH.1"), test="F")
   tval=p1[,"Chisq"][2]
   tval2=p2[,"Chisq"][2]
   tval2ol=p2[,"Pr(>Chisq)"][2]

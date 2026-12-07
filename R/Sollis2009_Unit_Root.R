@@ -15,7 +15,6 @@
 #'
 #' @keywords nonlinear unit root test
 #' @export
-#' @importFrom car linearHypothesis
 #' @importFrom stats AIC BIC residuals embed lm
 #' @examples
 #' x <- rnorm(1000)
@@ -104,12 +103,12 @@ Sollis2009_Unit_Root<-function(x,case,lags,lsm){
   if(uygun_lag == 0){
     model = lm(z.diff~z.lag.1+z.lag.2+0)
     son <- lm(z.diff~z.lag.1+z.lag.2+0)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="F")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="F")
   } else {
     z.diff.lag = embed(z, uygun_lag+1)[, 2:k]
     model = lm(z.diff~z.lag.1+z.lag.2+0+z.diff.lag)
     son <- lm(z.diff~z.lag.1+z.lag.2+0+z.diff.lag)
-    ay <- linearHypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="F")
+    ay <- linear_hypothesis(son, c("z.lag.1=0","z.lag.2=0"), test="F")
   }
   my_list <- list("Model" = summary(model), "Selected lag"=uygun_lag, "Test Statistic"=ay$F[2])
   return(my_list)

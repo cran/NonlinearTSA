@@ -1,17 +1,21 @@
 Package: NonlinearTSA
 Type: Package
 Title: Nonlinear Time Series Analysis
-Version: 0.5.0
-Author: Burak Guris <bguris@istanbul.edu.tr>
-Maintainer: Burak Guris <bguris@istanbul.edu.tr>
+Version: 0.5.1
+Authors@R: person(given = "Burak",
+                  family = "Guris",
+                  role = c("aut", "cre"),
+                  email = "bguris@istanbul.edu.tr")
 Description: Function and data sets in the book entitled "Nonlinear Time Series Analysis with R Applications" B.Guris (2020). The book will be published in Turkish and the original name of this book will be "R Uygulamali Dogrusal Olmayan Zaman Serileri Analizi". It is possible to perform nonlinearity tests, nonlinear unit root tests, nonlinear cointegration tests and estimate nonlinear error correction models by using the functions written in this package. The Momentum Threshold Autoregressive (MTAR), the Smooth Threshold Autoregressive (STAR) and the Self Exciting Threshold Autoregressive (SETAR) type unit root tests can be performed using the functions written. In addition, cointegration tests using the Momentum Threshold Autoregressive (MTAR), the Smooth Threshold Autoregressive (STAR) and the Self Exciting Threshold Autoregressive (SETAR) models can be applied. It is possible to estimate nonlinear error correction models. The Granger causality test performed using nonlinear models can also be applied.
 License: GPL (>= 2)
 Depends: R (>= 3.5.0)
 Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.1.1
-Imports: car, tsDyn, minpack.lm
+Imports: stats
 NeedsCompilation: no
-Packaged: 2021-01-23 16:04:55 UTC; BVB
+Packaged: 2026-12-06 21:48:10 UTC; ubuntu
+Author: Burak Guris [aut, cre]
+Maintainer: Burak Guris <bguris@istanbul.edu.tr>
 Repository: CRAN
-Date/Publication: 2021-01-23 16:30:02 UTC
+Date/Publication: 2026-12-07 08:40:57 UTC
